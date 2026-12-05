@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Local Browser Lab</title>
+<style>
+*{box-sizing:border-box}body{background:#0f172a;color:#f1f5f9;font:16px system-ui,sans-serif;margin:0;padding:32px}main{max-width:800px;margin:auto}a{color:#93c5fd}section{background:#1e293b;padding:24px;border-radius:12px;margin:20px 0}label{display:block;margin:12px 0}input,select{display:block;width:100%;background:#0f172a;color:white;border:1px solid #64748b;border-radius:6px;padding:12px;margin-top:6px}button{background:#2563eb;color:white;border:0;padding:12px 24px;border-radius:6px;cursor:pointer}.error{color:#fca5a5}.success{color:#86efac}
+</style></head><body><main>
+<nav><a href="/">Experiments</a> | <a href="/agent">Offline Agent</a> | <a href="/online">Online QA</a> | <a href="/search">Search Research</a></nav>
+<h1>Local Browser Lab</h1><p>Configuration validation only. No browser sessions or external requests are launched.</p>
+<section><form method="post">
+<label>Test keyword<input name="keyword" maxlength="200" required value="{{ values.keyword }}"></label>
+<label>Total local test sessions<input type="number" name="sessions" min="1" max="5000" required value="{{ values.sessions }}"></label>
+<label>Concurrent local sessions<input type="number" name="concurrency" min="1" max="5" required value="{{ values.concurrency }}"></label>
+<label>Test duration (seconds)<input type="number" name="duration_seconds" min="1" max="3600" required value="{{ values.duration_seconds }}"></label>
+<label>Browser mode<select name="browser_mode"><option value="visible" {% if values.browser_mode == "visible" %}selected{% endif %}>Visible</option><option value="headless" {% if values.browser_mode == "headless" %}selected{% endif %}>Headless</option></select></label>
+<button type="submit">Validate configuration</button>
+</form></section>
+{% if error %}<section role="alert" class="error">{{ error }}</section>{% endif %}
+{% if config %}<section class="success"><h2>Configuration valid</h2><p>{{ config.sessions }} local sessions; concurrency {{ config.concurrency }}; duration {{ config.duration_seconds }} seconds; mode {{ config.browser_mode }}.</p><p>Execution is not enabled.</p></section>{% endif %}
+</main></body></html>

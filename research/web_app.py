@@ -31,6 +31,9 @@ app.register_blueprint(online)
 from research.search.dashboard import search
 app.register_blueprint(search)
 
+from research.local_dashboard import local_lab
+app.register_blueprint(local_lab)
+
 
 
 def load_experiments():
