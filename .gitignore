@@ -1,0 +1,71 @@
+
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+credentials/
+*service-account*.json
+*.pem
+*.key
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Runtime data
+logs/
+reports/
+experiments/
+
+# Backup files
+*.bak
+*.bak.*
+*.DS_Store
+.DS_Store
+
+# Browser output
+playwright-report/
+test-results/
+EOF
+# Environment and credentials
+.env
+.env.*
+!.env.example
+credentials/
+*service-account*.json
+*.pem
+*.key
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Runtime data
+logs/
+reports/
+experiments/
+
+# Backup files
+*.bak
+*.bak.*
+*.DS_Store
+.DS_Store
+
+# Browser output
+playwright-report/
+test-results/

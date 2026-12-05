@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Search Research Dashboard</title>
+<style>
+body {
+    background: #0f172a;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 30px;
+}
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+.panel {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+input, textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 20px;
+    background: #0f172a;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 6px;
+}
+button {
+    width: 100%;
+    padding: 14px;
+    background: #2563eb;
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+td, th {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #475569;
+}
+.target { color: #4ade80; }
+.error { color: #f87171; }
+a { color: #60a5fa; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<a href="/">Home</a> |
+<a href="/agent">Browser Agent</a> |
+<a href="/online">Online Testing</a>
+
+<h1>Search Research Dashboard</h1>
+
+<div class="panel">
+<form method="POST">
+
+<label>Search Keyword</label>
+<input name="keyword"
+       value="{{ keyword }}" required>
+
+<label>Target Website</label>
+<input name="website"
+       value="{{ website }}" required>
+
+<label>Search Result URLs (one per line, in order)</label>
+<textarea name="results" rows="8"
+          required>{{ raw_results }}</textarea>
+
+<button type="submit">Analyze Search Results</button>
+
+</form>
+</div>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+{% if report %}
+<div class="panel">
+
+<h2>Search Analysis Report</h2>
+
+<p>Keyword: {{ report.keyword }}</p>
+<p>Total Results: {{ report.total_results }}</p>
+
+<p>Target Position:
+{{ report.target_position or "Not found" }}</p>
+
+<table>
+<tr>
+<th>Position</th>
+<th>Domain</th>
+<th>Type</th>
+</tr>
+
+{% for item in report.results %}
+<tr class="{{ 'target' if item.type == 'Target' else '' }}">
+<td>{{ item.position }}</td>
+<td>{{ item.domain }}</td>
+<td>{{ item.type }}</td>
+</tr>
+{% endfor %}
+
+</table>
+</div>
+{% endif %}
+
+</div>
+</body>
+</html>

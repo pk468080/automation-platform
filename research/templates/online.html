@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Testing Dashboard</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            background: #0f172a;
+            color: #f1f5f9;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 30px;
+        }
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+        .panel {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        input, select {
+            width: 100%;
+            padding: 13px;
+            margin: 8px 0 20px;
+            background: #0f172a;
+            color: white;
+            border: 1px solid #475569;
+            border-radius: 6px;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            width: 100%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:disabled { opacity: 0.6; }
+        a { color: #60a5fa; }
+        .error { color: #f87171; }
+        .success { color: #4ade80; }
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+        p { line-height: 1.6; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <a href="/">Experiment Dashboard</a> |
+    <a href="/agent">Browser Agent</a>
+
+    <h1>Online Testing Dashboard</h1>
+    <p>Authorized website quality assurance</p>
+
+    <div class="panel">
+        <form method="POST"
+              onsubmit="document.getElementById('start').disabled=true;
+              document.getElementById('start').innerText='Testing...';">
+
+            <label>Website URL</label>
+            <input type="url" name="website"
+                   value="{{ website }}"
+                   placeholder="https://yourwebsite.com"
+                   required>
+
+            <label>Project Keyword</label>
+            <input name="keyword"
+                   value="{{ keyword }}"
+                   placeholder="Enter keyword"
+                   required>
+
+            <label>Browser Mode</label>
+            <select name="mode">
+                <option value="visible"
+                  {% if mode == 'visible' %}selected{% endif %}>
+                    Visible Browser
+                </option>
+                <option value="headless"
+                  {% if mode == 'headless' %}selected{% endif %}>
+                    Headless Browser
+                </option>
+            </select>
+
+            <button id="start" type="submit">
+                Start Website Test
+            </button>
+
+        </form>
+    </div>
+
+    {% if error %}
+    <div class="panel error">{{ error }}</div>
+    {% endif %}
+
+    {% if result %}
+    <div class="panel">
+        <h2>Test Results</h2>
+        <p>Status:
+            <strong class="{{ 'success' if result.status == 'Passed' else 'error' }}">
+                {{ result.status }}
+            </strong>
+        </p>
+        <p>Website: {{ result.website }}</p>
+        <p>Keyword: {{ result.keyword }}</p>
+        <p>Page title: {{ result.title }}</p>
+        <p>HTTP status: {{ result.http_status }}</p>
+        <p>Load time: {{ result.load_time }} seconds</p>
+        <p>Final URL: {{ result.final_url }}</p>
+        <h3>Browser errors</h3>
+        <pre>{{ result.errors | tojson(indent=2) }}</pre>
+    </div>
+    {% endif %}
+
+    <p>Single-session authorized website test.
+       Third-party requests are blocked.</p>
+
+</div>
+</body>
+</html>

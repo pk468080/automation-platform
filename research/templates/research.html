@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO Research Platform</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    margin: 0;
+    padding: 30px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+h1 {
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #94a3b8;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 7px;
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: white;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: left;
+    padding: 13px;
+    border-bottom: 1px solid #334155;
+    font-size: 14px;
+}
+
+th {
+    color: #94a3b8;
+}
+
+.status {
+    color: #4ade80;
+}
+
+.error {
+    color: #fca5a5;
+    padding: 12px;
+}
+
+.note {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    body {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>SEO Research Platform</h1>
+<p class="subtitle">
+    Configure and manage SEO research experiments
+</p>
+
+<div class="card">
+
+<h2>Create New Experiment</h2>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<form action="/create" method="POST">
+
+<div class="grid">
+
+<div>
+<label>Project Name</label>
+<input name="project_name"
+       placeholder="SEO Test 01" required>
+</div>
+
+<div>
+<label>Target Website</label>
+<input type="url" name="target_url"
+       placeholder="https://example.com" required>
+</div>
+
+<div>
+<label>Search Keyword</label>
+<input name="keyword"
+       placeholder="Enter keyword" required>
+</div>
+
+<div>
+<label>Target Country</label>
+<input name="country"
+       value="India" required>
+</div>
+
+<div>
+<label>Device Type</label>
+<select name="device_type">
+<option value="mixed">Mixed Devices</option>
+<option value="desktop">Desktop / Laptop</option>
+<option value="mobile">Mobile</option>
+<option value="tablet">Tablet</option>
+</select>
+</div>
+
+<div>
+<label>Browser Mode</label>
+<select name="browser_mode">
+<option value="visible">Visible Browser</option>
+<option value="headless">Headless Browser</option>
+</select>
+</div>
+
+<div>
+<label>Local Simulation Sessions</label>
+<input type="number" name="sessions"
+       value="2000" min="1" max="5000" required>
+</div>
+
+<div>
+<label>Local Session Duration (Seconds)</label>
+<input type="number" name="duration"
+       value="180" min="1" max="3600" required>
+</div>
+
+</div>
+
+<p class="note">
+Synthetic sessions are restricted to an isolated
+local test environment. Country settings are used
+for legitimate ranking monitoring.
+</p>
+
+<button type="submit">Create Experiment</button>
+
+</form>
+</div>
+
+<div class="card">
+
+<h2>Experiment History ({{ experiments|length }})</h2>
+
+<div class="table-wrap">
+<table>
+
+<thead>
+<tr>
+<th>Project</th>
+<th>Website</th>
+<th>Keyword</th>
+<th>Country</th>
+<th>Device</th>
+<th>Local Sessions</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for exp in experiments %}
+
+<tr>
+<td>{{ exp.project_name }}</td>
+<td>{{ exp.target_url }}</td>
+<td>{{ exp.keyword }}</td>
+<td>{{ exp.country }}</td>
+<td>{{ exp.device_type }}</td>
+<td>{{ exp.simulation_sessions }}</td>
+<td class="status">{{ exp.status }}</td>
+</tr>
+
+{% else %}
+
+<tr>
+<td colspan="7">No experiments created yet.</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</body>
+</html>
+
